@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pi Agent 2026年8月19日过去24小时更新报告">
+  <title>Pi Agent · 过去 24 小时更新</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d1117;
+      --surface: #151b23;
+      --surface-2: #1c2430;
+      --border: #303b49;
+      --text: #e6edf3;
+      --muted: #9daab8;
+      --accent: #7dd3fc;
+      --accent-2: #a7f3d0;
+      --warning: #fbbf24;
+      --danger: #fca5a5;
+      --shadow: 0 18px 50px rgba(0, 0, 0, .24);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(circle at 80% -10%, rgba(56, 189, 248, .13), transparent 35rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      padding: .15em .35em;
+      border: 1px solid var(--border);
+      border-radius: .35rem;
+      background: #10161e;
+      color: #d8dee4;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .9em;
+    }
+
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 76px 0 48px; }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--accent);
+      font-size: .82rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { line-height: 1.2; letter-spacing: -.025em; }
+    h1 { max-width: 780px; margin: 0; font-size: clamp(2.5rem, 7vw, 5.6rem); }
+    .lede { max-width: 730px; margin: 24px 0 0; color: var(--muted); font-size: 1.1rem; }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(21, 27, 35, .8);
+      color: var(--muted);
+      font-size: .88rem;
+    }
+    .pill strong { color: var(--text); }
+
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(28, 36, 48, .96), rgba(21, 27, 35, .96));
+      box-shadow: var(--shadow);
+    }
+    .card h2, .card h3 { margin: 0 0 12px; }
+    .card p { margin: 0; color: var(--muted); }
+    .stat { color: var(--accent-2); font-size: 2rem; font-weight: 800; letter-spacing: -.04em; }
+    .label { color: var(--muted); font-size: .86rem; }
+
+    main { padding-bottom: 72px; }
+    section { margin-top: 56px; }
+    section > h2 { margin: 0 0 20px; font-size: clamp(1.7rem, 3vw, 2.35rem); }
+    .section-intro { max-width: 760px; margin: -8px 0 22px; color: var(--muted); }
+
+    .timeline { display: grid; gap: 14px; }
+    .entry {
+      position: relative;
+      padding: 22px 24px 22px 28px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+    .entry::before {
+      position: absolute;
+      top: 27px;
+      left: 0;
+      width: 3px;
+      height: 30px;
+      border-radius: 0 4px 4px 0;
+      background: var(--accent);
+      content: "";
+    }
+    .entry h3 { margin: 0 0 8px; font-size: 1.04rem; }
+    .entry p { margin: 0; color: var(--muted); }
+    .time { margin-left: 8px; color: var(--muted); font-size: .83rem; font-weight: 500; }
+    .category { margin-bottom: 14px; color: var(--accent-2); font-size: .84rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+
+    .callout {
+      padding: 22px 24px;
+      border: 1px solid rgba(251, 191, 36, .38);
+      border-radius: 16px;
+      background: rgba(120, 80, 10, .14);
+    }
+    .callout strong { color: var(--warning); }
+    .callout p { margin: 0; color: #f3e5b4; }
+
+    .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .list-card { padding: 24px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+    ul { margin: 0; padding-left: 1.25rem; }
+    li + li { margin-top: 8px; }
+    .muted { color: var(--muted); }
+
+    footer {
+      padding: 30px 0 52px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    footer ul { columns: 2; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 28px, 680px); }
+      header { padding-top: 48px; }
+      .grid, .columns { grid-template-columns: 1fr; }
+      footer ul { columns: 1; }
+      .entry { padding-left: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <p class="eyebrow">Pi Agent / Update Brief</p>
+    <h1>过去 24 小时<br>发生了什么？</h1>
+    <p class="lede">一份按北京时间严格切窗的 Pi Agent 主分支更新报告。正式 release 和开发中的 main 提交分开统计——免得把半成品当成版本发布，软件更新最爱玩这个文字游戏。</p>
+    <div class="meta" aria-label="报告元信息">
+      <span class="pill"><strong>查询</strong> 2026-08-19 10:23（Asia/Shanghai）</span>
+      <span class="pill"><strong>窗口</strong> 2026-08-18 10:23 → 2026-08-19 10:23</span>
+      <span class="pill"><strong>项目</strong> earendil-works/pi</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="overview-title">
+      <h2 id="overview-title">先说结论</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="stat">0</div>
+          <div class="label">新的正式版本</div>
+          <p>最新 release 仍是 <strong>Pi 0.84.2</strong>，发布于 2026-08-14 18:14（北京时间）。</p>
+        </article>
+        <article class="card">
+          <div class="stat">14</div>
+          <div class="label">时间窗口内的 main 提交</div>
+          <p>集中在 compaction、provider 兼容性、tool choice 和运行时修复。</p>
+        </article>
+        <article class="card">
+          <div class="stat">3</div>
+          <div class="label">主要方向</div>
+          <p>缓存友好型摘要、模型接口控制、Node SEA 与窄终端体验。</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="direction-title">
+      <h2 id="direction-title">这批更新说明了什么</h2>
+      <div class="callout">
+        <p><strong>重点判断：</strong>Pi 正在往“更可缓存、更可控、更结构化的长期运行时”推进。尤其是 compaction 相关提交，开始处理长期运行 Agent 的核心问题：摘要如何复用上下文、怎样降低重复 token 成本、如何避免摘要阶段触发工具，以及怎样让摘要过程可观察。</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="compaction-title">
+      <h2 id="compaction-title">Compaction、上下文与 subagent</h2>
+      <p class="section-intro">这是过去 24 小时里最成体系的一组变化，目标是让摘要、分支摘要和 Agent 上下文管理更可控。</p>
+      <div class="timeline">
+        <article class="entry">
+          <div class="category">Compaction</div>
+          <h3><a href="https://github.com/earendil-works/pi/commit/836aee6d38f60428ab6bd2679f93dce43a55dab3">836aee6</a> · show compaction usage notices <span class="time">约 19:27</span></h3>
+          <p>启用 cache-miss notices 时，显示 compaction 和 branch summary 的 usage notices。</p>
+        </article>
+        <article class="entry">
+          <div class="category">Compaction</div>
+          <h3><a href="https://github.com/earendil-works/pi/commit/ef8dc7385b1ed41c40cd0a4bbf612326ec18bd23">ef8dc73</a> · centralize compaction summary requests <span class="time">约 20:19</span></h3>
+          <p>将 compaction summary 请求集中到统一路径。</p>
+        </article>
+        <article class="entry">
+          <div class="category">Compaction</div>
+          <h3><a href="https://github.com/earendil-works/pi/commit/cff1cf52c6c73ef873dcb6148238ed68f69e1ead">cff1cf5</a> · add cache-friendly compaction primitives <span class="time">约 20:52</span></h3>
+          <p>增加 provider-context prefix preparation 和可选 summary request settings，为 cache-friendly compaction 打基础。提交说明明确写了：能力尚未完全接通，默认仍走 standalone summarization。</p>
+        </article>
+        <article class="entry">
+          <div class="category">Agent runtime</div>
+          <h3><a href="https://github.com/earendil-works/pi/commit/2509b5c037d366979f2febfce4174b88aeaadc6a">2509b5c</a> · expose provider context construction <span class="time">约 15:34</span></h3>
+          <p>暴露 provider context 构造能力，服务于更可控的上下文和摘要请求。</p>
+        </article>
+        <article class="entry">
+          <div class="category">Safety / control</div>
+          <h3><a href="https://github.com/earendil-works/pi/commit/90305d90a049d3f7784f15821d117fc6932248e7">90305d9</a> · disable tools during summarization <span class="time">约 15:19</span></h3>
+          <p>摘要生成阶段禁用工具，降低摘要过程中误触工具或产生额外副作用的风险。</p>
+        </article>
+        <article class="entry">
+          <div class="category">Subagent</div>
+          <h3><a href="https://github.com/earendil-works/pi/commit/8af7690c4f0c41fad274620829c75a3243d07aa3">8af7690</a> · skip trusted subagent prompts <span class="time">约 15:26</span></h3>
+          <p>在受信任仓库运行 project-local agent 时，跳过重复确认提示。</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="provider-title">
+      <h2 id="provider-title">Provider、工具选择与模型参数</h2>
+      <div class="timeline">
+        <article class="entry">
+          <h3><a href="https://github.com/earendil-works/pi/commit/e5dde9a76bfec3c4eff764d1b6db3b60e5dd0b30">e5dde9a</a> · add simple tool choice option <span class="time">约 14:41</span></h3>
+          <p>增加简单的 tool-choice 选项，允许更直接地控制模型工具选择。</p>
+        </article>
+        <article class="entry">
+          <h3><a href="https://github.com/earendil-works/pi/commit/ad58801ce793ca4ca2f6fb64b307e9eaffd2c471">ad58801</a> · update Baseten GLM input modalities <span class="time">约 14:19</span></h3>
+          <p>修正 Baseten GLM 的输入模态定义和兼容性。</p>
+        </article>
+        <article class="entry">
+          <h3><a href="https://github.com/earendil-works/pi/commit/9117326b4c9c4657d2ff5e41d229f52c8273e8fc">9117326</a> · forward Azure Responses tool choice <span class="time">约 13:56</span></h3>
+          <p>修复 Azure Responses provider 没有正确转发 tool choice 的问题。</p>
+        </article>
+        <article class="entry">
+          <h3><a href="https://github.com/earendil-works/pi/commit/b237412699fa33773921d295d2af14bf3031315e">b237412</a> · generalize thinking token budget fields <span class="time">约 22:35</span></h3>
+          <p>将原本硬编码的 vLLM <code>thinking_token_budget</code> 泛化为可配置字段映射；保留 vLLM 布尔别名，并限制预算以保证最终答案至少保留 1024 tokens。</p>
+        </article>
+        <article class="entry">
+          <h3><a href="https://github.com/earendil-works/pi/commit/a6c6f801802a7083609541dbd49eec203804d8fc">a6c6f80</a> · anthropic fallback usage <span class="time">约 21:28</span></h3>
+          <p>曾修复 Anthropic fallback usage，但随后被下一条提交撤销。</p>
+        </article>
+        <article class="entry">
+          <h3><a href="https://github.com/earendil-works/pi/commit/59a71b235dadb4ad0d67557a8abb0aaa093e68b4">59a71b2</a> · revert Anthropic fallback fix <span class="time">约 23:10</span></h3>
+          <p>撤销上一提交。因此 Anthropic fallback 修复不应视为当前已落地能力。</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="runtime-title">
+      <h2 id="runtime-title">运行时与 TUI</h2>
+      <div class="timeline">
+        <article class="entry">
+          <h3><a href="https://github.com/earendil-works/pi/commit/c0613289814c54a28c649add556f509d9c79714a">c061328</a> · load extensions in Node SEA hosts <span class="time">约 22:48</span></h3>
+          <p>修复 Node SEA（Single Executable Application）宿主中扩展无法加载的问题。</p>
+        </article>
+        <article class="entry">
+          <h3><a href="https://github.com/earendil-works/pi/commit/f0c5d86d20f85bbeee957b0e9b06ee085ea40c80">f0c5d86</a> · fit text padding to narrow widths <span class="time">约 22:49</span></h3>
+          <p>修复窄终端宽度下的文本 padding 适配问题，关闭 #8252。</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="unreleased-title">
+      <h2 id="unreleased-title">官方 Changelog 的 Unreleased</h2>
+      <div class="columns">
+        <article class="list-card">
+          <h3>当前可见条目</h3>
+          <ul>
+            <li>compaction / branch summary usage notices</li>
+            <li>trusted subagent prompt 修复</li>
+            <li><code>session_compact_failed</code> 扩展事件</li>
+            <li>npm 更新检查不再误把旧 registry 版本当成可更新版本</li>
+            <li>llama.cpp 模型目录、离线模式和 sleeping router model 修复</li>
+          </ul>
+        </article>
+        <article class="list-card">
+          <h3>其他累计修复</h3>
+          <ul>
+            <li><code>pi.registerFlag()</code> 默认值类型校验</li>
+            <li>Z.AI Coding Plan 默认模型修复</li>
+            <li>截断响应恢复状态判断修复</li>
+            <li>Windows / VS Code 终端右键粘贴修复</li>
+            <li>pi.dev model catalog 卡住时重试</li>
+            <li>移除已下线 Xiaomi MiMo V2 模型</li>
+          </ul>
+        </article>
+      </div>
+      <p class="muted">注意：Unreleased 是累计列表，不等于所有条目都在过去 24 小时内产生；严格时间窗仍以 commit 时间为准。</p>
+    </section>
+
+    <section aria-labelledby="limits-title">
+      <h2 id="limits-title">口径与检索局限</h2>
+      <div class="list-card">
+        <ul>
+          <li>时间窗口按北京时间计算，并换算为 2026-08-18 02:23 至 2026-08-19 02:23 UTC。</li>
+          <li>GitHub commit API 的筛选同时涉及 commit / committer 时间；本报告按提交进入官方 <code>main</code> 的时间计入。</li>
+          <li>Pi 的官方 Changelog 采用版本和 Unreleased 汇总，并不是按天发布的流水账，因此需要结合 Changelog 与 commit history 判断。</li>
+          <li>在该时间窗内未发现新的 GitHub Release、tag 或正式版本号。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>官方来源</strong>
+      <ul>
+        <li><a href="https://pi.dev/news/releases">Pi 发布页</a></li>
+        <li><a href="https://github.com/earendil-works/pi">官方 GitHub 仓库</a></li>
+        <li><a href="https://github.com/earendil-works/pi/blob/main/packages/coding-agent/CHANGELOG.md">coding-agent CHANGELOG.md</a></li>
+        <li><a href="https://api.github.com/repos/earendil-works/pi/commits?since=2026-08-18T02:23:00Z&amp;until=2026-08-19T02:23:00Z&amp;per_page=100">过去 24 小时 commit API</a></li>
+        <li><a href="https://api.github.com/repos/earendil-works/pi/releases/tags/v0.84.2">Pi 0.84.2 release API</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
